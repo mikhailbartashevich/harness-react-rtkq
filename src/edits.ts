@@ -24,28 +24,30 @@ export const editor = feed.injectEndpoints({
         const rename: Rename = { failed: false, undo: [] };
         history.push(rename);
 
-        for (const { endpointName, originalArgs } of feed.util.selectInvalidatedBy(getState(), [
-          tag,
-        ])) {
-          if (endpointName === "list") {
-            rename.undo.push(
-              dispatch(
-                feed.util.updateQueryData("list", originalArgs, (items) => {
-                  for (const item of items) {
-                    if (item.tenant === edit.tenant && item.id === edit.id) item.title = edit.title;
-                  }
-                }),
-              ).undo,
-            );
-          } else if (endpointName === "detail") {
-            rename.undo.push(
-              dispatch(
-                feed.util.updateQueryData("detail", originalArgs, (item) => {
-                  item.title = edit.title;
-                }),
-              ).undo,
-            );
-          }
+        const affected = feed.util.selectInvalidatedBy(getState(), [tag]);
+        for (const { endpointName, originalArgs } of affected) {
+          if (endpointName !== "list" && endpointName !== "detail") continue;
+          const select = feed.endpoints[endpointName].select(originalArgs);
+          const { requestId } = select(getState());
+          const patch =
+            endpointName === "list"
+              ? dispatch(
+                  feed.util.updateQueryData("list", originalArgs, (items) => {
+                    for (const item of items) {
+                      if (item.tenant === edit.tenant && item.id === edit.id)
+                        item.title = edit.title;
+                    }
+                  }),
+                )
+              : dispatch(
+                  feed.util.updateQueryData("detail", originalArgs, (item) => {
+                    item.title = edit.title;
+                  }),
+                );
+          // A new server response owns a different snapshot.
+          rename.undo.push(() => {
+            if (select(getState()).requestId === requestId) patch.undo();
+          });
         }
 
         try {

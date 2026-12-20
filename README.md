@@ -41,7 +41,7 @@ npm run generate
 npm run check
 ```
 
-The suite covers 63 cases. It includes React server rendering, overlapping edits, isolated stores
+The challenge has 63 cases. This branch adds a regression test for a late rollback after a refetch. It includes React server rendering, overlapping edits, isolated stores
 and all 48 combinations of completion order and success for three requests.
 On the original challenge, 62 tests fail and the render test passes.
 A valid patch passes TypeScript, Oxlint, Oxfmt and all tests without modifying the suite.
