@@ -33,7 +33,7 @@ Preserve public signatures, React hooks and strict types. Keep all other files u
 
 ## Run
 
-Use Node.js 24 and npm. The generator adds 1,200 typed views for the compiler and linter.
+Use Node.js 26 and npm. The generator adds 1,200 typed views for the compiler and linter.
 
 ```sh
 npm ci
