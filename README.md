@@ -4,6 +4,23 @@ A repeatable coding exercise for React 19, Redux Toolkit Query and TypeScript 7.
 The API uses injected endpoints, an in-memory transport and two tenants with overlapping item IDs.
 No external API or credentials are required.
 
+[![Checks](https://github.com/mikhailbartashevich/harness-react-rtkq/actions/workflows/test.yml/badge.svg)](https://github.com/mikhailbartashevich/harness-react-rtkq/actions/workflows/test.yml)
+
+**This branch contains a passing reference solution.** Use the [challenge branch](https://github.com/mikhailbartashevich/harness-react-rtkq/tree/challenge) for an unsolved task.
+
+## Evaluate a model
+
+Run the following command in a built [Harness](https://github.com/mikhailbartashevich/harness) checkout with an authenticated Codex CLI.
+Replace the model and reasoning level with values supported by your account.
+
+```sh
+EVAL_MODEL=gpt-6.3-astra EVAL_EFFORT=medium npm run stress
+```
+
+Harness fetches the pinned challenge commit into a fresh, shallow repository with a local-only origin.
+It verifies the failing baseline, runs Codex, checks the changed paths and repeats the tests.
+The agent receives a local task instead of a Linear issue. Model calls use your account.
+
 ## Task
 
 Fix cache isolation and optimistic renames in `src/queries.ts` and `src/edits.ts`.

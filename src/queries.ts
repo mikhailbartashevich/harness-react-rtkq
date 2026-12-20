@@ -1,4 +1,9 @@
-import { api, type Item, type Page } from "./base";
+import { api, type Page, type Item } from "./base";
+
+export const itemTag = ({ tenant, id }: Pick<Item, "tenant" | "id">) => ({
+  type: "Item" as const,
+  id: `${tenant}:${id}`,
+});
 
 export const feed = api.injectEndpoints({
   endpoints: (builder) => ({
@@ -6,12 +11,11 @@ export const feed = api.injectEndpoints({
       queryFn: ({ tenant, page, filter }) => ({
         data: [{ tenant, id: page, title: filter ?? tenant }],
       }),
-      serializeQueryArgs: ({ queryArgs }) => ({ page: queryArgs.page }),
-      providesTags: (items) => items?.map(({ id }) => ({ type: "Item" as const, id })) ?? [],
+      providesTags: (items) => items?.map(itemTag) ?? [],
     }),
     detail: builder.query<Item, Pick<Item, "tenant" | "id">>({
       queryFn: (args) => ({ data: { ...args, title: args.tenant } }),
-      providesTags: (_, __, { id }) => [{ type: "Item", id }],
+      providesTags: (_, __, args) => [itemTag(args)],
     }),
   }),
 });
