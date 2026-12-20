@@ -2,3 +2,8 @@ node_modules/
 src/views/
 coverage/
 .env
+src/Api.ts
+storybook-static/
+artifacts/
+public/mockServiceWorker.js
+src/variants/

@@ -47,3 +47,21 @@ On the original challenge, 62 tests fail and the render test passes.
 A valid patch passes TypeScript, Oxlint, Oxfmt and all tests without modifying the suite.
 
 To format only the changed files, run `npx --no-install oxfmt --write src/edits.ts src/queries.ts`.
+
+## UI-42 · Editable directory
+
+Run `npm ci` and `npm run check` with Node 26. The check regenerates 1,200 views, the
+[OpenAPI client](https://github.com/acacode/swagger-typescript-api) and the MSW worker. It installs
+Playwright Chromium on first use. Linux may need `npx playwright install --with-deps chromium --only-shell`.
+Use `npm run storybook` for interactive work. Use `harness verify UI-42` for the
+[acceptance checklist](.harness/acceptance/UI-42.json) in a configured Harness environment.
+
+- The five [route tests](tests/member.test.tsx) start at `/members`. MSW controls the responses.
+  RTL observes the link, form, focus, pending state, error, retry and destination heading.
+- Two [transport tests](tests/api.test.ts) exercise the generated client separately.
+- Six Storybook stories cover the directory and ViewSwitch. Chromium compares a 300 × 60 region
+  against an independent HTML reference in the same browser at DPR 1. Every changed pixel fails.
+  Inspect `artifacts/stories/{expected,actual,diff}.png` and the three route screenshots.
+  This baseline covers only the default switch. The other states use interaction checks.
+
+The original RTK-19 challenge stays pinned. The UI checks run on main.

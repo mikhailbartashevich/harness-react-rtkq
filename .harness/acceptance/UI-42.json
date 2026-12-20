@@ -1,0 +1,74 @@
+[
+  {
+    "id": "AC-1",
+    "expect": "encodes search and pagination in the generated GET",
+    "kind": "vitest",
+    "name": "encodes search and pagination in the generated GET"
+  },
+  {
+    "id": "AC-2",
+    "expect": "sends a conditional JSON PATCH and exposes a conflict",
+    "kind": "vitest",
+    "name": "sends a conditional JSON PATCH and exposes a conflict"
+  },
+  {
+    "id": "AC-3",
+    "expect": "shows an unavailable directory instead of an edit link",
+    "kind": "vitest",
+    "name": "shows an unavailable directory instead of an edit link"
+  },
+  {
+    "id": "AC-4",
+    "expect": "requires a nonblank name and returns focus to the field",
+    "kind": "vitest",
+    "name": "requires a nonblank name and returns focus to the field"
+  },
+  {
+    "id": "AC-5",
+    "expect": "locks Save while pending and shows the name returned by the server",
+    "kind": "vitest",
+    "name": "locks Save while pending and shows the name returned by the server"
+  },
+  {
+    "id": "AC-6",
+    "expect": "retains input and blocks overwrite on a version conflict",
+    "kind": "vitest",
+    "name": "retains input and blocks overwrite on a version conflict"
+  },
+  {
+    "id": "AC-7",
+    "expect": "allows retry after an error without retyping",
+    "kind": "vitest",
+    "name": "allows retry after an error without retyping"
+  },
+  {
+    "id": "AC-8",
+    "expect": "Match the independent ViewSwitch reference at 1x",
+    "kind": "story",
+    "name": "view-pixels"
+  },
+  {
+    "id": "AC-9",
+    "expect": "Switch views with keys and support RTL and an empty list",
+    "kind": "story",
+    "name": "view-keyboard"
+  },
+  {
+    "id": "AC-10",
+    "expect": "Show the saved server name in Storybook",
+    "kind": "story",
+    "name": "success"
+  },
+  {
+    "id": "AC-11",
+    "expect": "Keep the edited name and allow retry",
+    "kind": "story",
+    "name": "failure"
+  },
+  {
+    "id": "AC-12",
+    "expect": "Keep the edited name and prevent overwrite",
+    "kind": "story",
+    "name": "conflict"
+  }
+]
