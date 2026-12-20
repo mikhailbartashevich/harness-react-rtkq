@@ -65,3 +65,5 @@ Use `npm run storybook` for interactive work. Use `harness verify UI-42` for the
   This baseline covers only the default switch. The other states use interaction checks.
 
 The original RTK-19 challenge stays pinned. The UI checks run on main.
+
+On Linux hosts that restrict user namespaces, set `STORYBOOK_BROWSER=chrome` to use sandboxed system Chrome, as CI does.

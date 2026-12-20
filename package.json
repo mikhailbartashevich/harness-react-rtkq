@@ -19,7 +19,7 @@
     "prebuild-storybook": "npm run prepare:fixtures",
     "test:stories": "npm run build-storybook && node scripts/check-stories.ts",
     "typecheck": "npm run prepare:fixtures && npm run verify:app",
-    "pretest:stories": "playwright install chromium --only-shell"
+    "pretest:stories": "test -n \"$STORYBOOK_BROWSER\" || playwright install chromium --only-shell"
   },
   "dependencies": {
     "@reduxjs/toolkit": "2.16.0",

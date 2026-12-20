@@ -15,7 +15,10 @@ const server = await preview({
   preview: { host: "127.0.0.1", port: 0 },
 });
 const base = server.resolvedUrls!.local[0];
-const browser = await chromium.launch({ chromiumSandbox: true });
+const browser = await chromium.launch({
+  chromiumSandbox: true,
+  channel: process.env.STORYBOOK_BROWSER,
+});
 const checks: Record<string, boolean> = {};
 async function open(page: Page, id: string) {
   await page.goto(base + "iframe.html?id=" + encodeURIComponent(id) + "&viewMode=story");
