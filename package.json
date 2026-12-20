@@ -1,0 +1,27 @@
+{
+  "name": "harness-react-workload",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify:app": "tsc --noEmit -p tsconfig.app.json",
+    "test:ci": "vitest run",
+    "lint": "oxlint --deny-warnings --no-ignore=vcs src scripts checks.test.ts && oxfmt --check .",
+    "format": "oxfmt --write .",
+    "generate": "node --experimental-strip-types scripts/generate.ts",
+    "check": "npm run verify:app && npm run lint && npm run test:ci"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.16.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-redux": "9.3.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
+  }
+}
