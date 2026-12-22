@@ -1,6 +1,6 @@
 # RTK-19 · Concurrent optimistic updates
 
-A repeatable coding exercise for React 19, Redux Toolkit Query and TypeScript 7.
+A repeatable coding exercise for React 19, Redux Toolkit Query and TypeScript 7.1.
 The API uses injected endpoints, an in-memory transport and two tenants with overlapping item IDs.
 No external API or credentials are required.
 
